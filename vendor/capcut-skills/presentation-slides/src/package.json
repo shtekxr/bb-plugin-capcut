@@ -1,0 +1,7 @@
+{
+  "name": "capcut-codex-plugin-build",
+  "private": true,
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0"
+  }
+}

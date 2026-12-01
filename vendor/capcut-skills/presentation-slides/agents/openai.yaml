@@ -1,0 +1,4 @@
+interface:
+  display_name: "Presentation Slides"
+  short_description: "Create, edit and export presentations with CapCut"
+  default_prompt: "Use $presentation-slides to create an editable presentation with CapCut."

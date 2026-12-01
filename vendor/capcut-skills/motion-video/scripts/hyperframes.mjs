@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+import { spawn } from "node:child_process";
+import { access, mkdir, mkdtemp, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+
+// Keep the CLI and authoring guidance on the same tested release.
+const version = "0.8.185";
+const root = resolve(process.env.CAPCUT_VIDEO_RUNTIME_DIR ||
+	join(homedir(), ".cache", "capcut-video", `hyperframes-${version}`));
+const entry = join("node_modules", "hyperframes", "bin", "hyperframes.mjs");
+const env = {
+	...process.env,
+	HYPERFRAMES_SKIP_SKILLS: "1",
+	HYPERFRAMES_NO_UPDATE_CHECK: "1",
+	DO_NOT_TRACK: "1",
+};
+
+/** Forward CLI output and cancellation without detaching a render process. */
+async function run(command, args, capture = false) {
+	return await new Promise((resolve, reject) => {
+		const child = spawn(command, args, { env, stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit", windowsHide: true });
+		let output = "";
+		let errors = "";
+		if (capture) child.stdout.on("data", chunk => { output += chunk; });
+		if (capture) child.stderr.on("data", chunk => { errors = (errors + chunk).slice(-6000); });
+		const interrupt = (signal) => child.kill(signal);
+		const onInterrupt = () => interrupt("SIGINT");
+		const onTerminate = () => interrupt("SIGTERM");
+		process.on("SIGINT", onInterrupt);
+		process.on("SIGTERM", onTerminate);
+		child.on("error", reject);
+		child.on("close", (code, signal) => {
+			process.off("SIGINT", onInterrupt);
+			process.off("SIGTERM", onTerminate);
+			if (code === 0) resolve(output);
+			else reject(new Error(`${command} exited with ${signal || code}${errors ? `: ${errors}` : ""}`));
+		});
+	});
+}
+
+/** Require the exact cached release; rendering never installs dependencies. */
+async function ready(directory = root) {
+	try {
+		const manifest = JSON.parse(await readFile(join(directory, "node_modules/hyperframes/package.json"), "utf8"));
+		await access(join(directory, entry));
+		return manifest.version === version;
+	} catch {
+		return false;
+	}
+}
+
+try {
+	if (Number(process.versions.node.split(".")[0]) < 22)
+		throw new Error("Motion Video requires Node.js 22 or newer.");
+	const [command, ...args] = process.argv.slice(2);
+	if (command === "setup") {
+		await run("ffmpeg", ["-version"], true);
+		await run("ffprobe", ["-version"], true);
+		if (!await ready()) {
+			const parent = resolve(root, "..");
+			await mkdir(parent, { recursive: true });
+			const stage = await mkdtemp(join(parent, ".hyperframes-install-"));
+			try {
+				const npmArgs = [
+					"install", "--prefix", stage, "--no-audit", "--no-fund",
+					"--save-exact", `hyperframes@${version}`,
+				];
+				if (process.platform === "win32") {
+					const npm = process.env.npm_execpath || join(dirname(process.execPath), "node_modules/npm/bin/npm-cli.js");
+					await run(process.execPath, [npm, ...npmArgs]);
+				} else await run("npm", npmArgs);
+				if (!await ready(stage)) throw new Error("HyperFrames installation did not produce the pinned CLI.");
+				try {
+					await rename(stage, root);
+				} catch (error) {
+					if (!await ready()) throw error;
+				}
+			} finally {
+				await rm(stage, { recursive: true, force: true });
+			}
+		}
+		await run(process.execPath, [join(root, entry), "browser", "ensure"]);
+		const doctor = JSON.parse(await run(process.execPath, [join(root, entry), "doctor", "--json"], true));
+		const required = ["Node.js", "FFmpeg", "FFprobe", "Chrome"];
+		for (const name of required) {
+			const check = doctor.checks.find(item => item.name === name);
+			if (!check?.ok) throw new Error(`${name}: ${check?.detail || "runtime check missing"}`);
+		}
+		console.log(JSON.stringify({ ready: true, version, runtime: root,
+			checks: doctor.checks.filter(item => required.includes(item.name)) }));
+	} else {
+		const commands = new Set([
+			"init", "docs", "info", "compositions", "timeline", "history", "lint", "check",
+			"snapshot", "keyframes", "preview", "render", "audio", "catalog", "add",
+			"media-treatment", "normalize-audio", "beats", "doctor", "--version", "--help",
+		]);
+		if (!commands.has(command))
+			throw new Error("Use setup first, then a local HyperFrames authoring/check/preview/render command. Cloud, provider login and skill installation are outside this workflow.");
+		if (!await ready()) throw new Error("Video runtime is missing or incompatible. Run this script with setup before production.");
+		let shotDirectory;
+		if (command === "init" && !args.includes("--help")) {
+			if (!args[0] || args[0].startsWith("-")) throw new Error("init requires a new shot directory as its first argument.");
+			shotDirectory = resolve(args[0]);
+			if (await stat(shotDirectory).catch(() => null)) throw new Error("Preserve the existing shot directory; init accepts a new directory only.");
+		}
+		await run(process.execPath, [join(root, entry), command, ...args]);
+		if (shotDirectory) {
+			// Replace only files just generated by init, never instructions in an existing project.
+			const instructions = "# CapCut HTML motion video\n\n" +
+				"Use the installed CapCut motion-video skill and its authoring/runtime references. " +
+				"Run the pinned scripts/hyperframes.mjs launcher from that skill, not global skills, npx or package scripts. " +
+				"Do not install/update skills or use hosted renderers. Default to one film project with shot sub-compositions; " +
+				"the motion-video workflow owns shared timing, independent audio/captions and CapCut or MP4 delivery. " +
+				"Check and inspect changed source before rendering; retain stable element IDs.\n";
+			await writeFile(join(shotDirectory, "AGENTS.md"), instructions);
+			await writeFile(join(shotDirectory, "CLAUDE.md"), instructions);
+		}
+	}
+} catch (error) {
+	console.error(error.message);
+	process.exitCode = 1;
+}

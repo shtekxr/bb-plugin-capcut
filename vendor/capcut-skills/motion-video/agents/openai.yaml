@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Video"
+  short_description: "Create animated explainers and HTML motion videos"
+  default_prompt: "Use $motion-video to create an animated explainer using HTML/HyperFrames and deliver an editable CapCut draft or MP4."

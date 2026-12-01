@@ -1,0 +1,93 @@
+{
+  "source": "AI Design Recommended",
+  "fonts": [
+    {
+      "id": "7277869798401249851",
+      "name": "Carattere-Regular",
+      "file": "7277869798401249851.ttf",
+      "preview": "7277869798401249851.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7277869798401249851.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/carattere/OFL.txt",
+      "sha256": "4ad6e5e24b5f8c2030e4e01582abe89c96c026dec73b951c25c80e9b95b500e2"
+    },
+    {
+      "id": "7277873528643260988",
+      "name": "HeptaSlab-ExtraBold",
+      "file": "7277873528643260988.ttf",
+      "preview": "7277873528643260988.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7277873528643260988.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/heptaslab/OFL.txt",
+      "sha256": "cc6f3a90cf83ea2da5bff6ee4c2fecd25b5b9bea83c290a774bec2e6c7d0c51c"
+    },
+    {
+      "id": "7277874282493907512",
+      "name": "OldStandardTT-Regular",
+      "file": "7277874282493907512.ttf",
+      "preview": "7277874282493907512.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7277874282493907512.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/oldstandardtt/OFL.txt",
+      "sha256": "0080dab8e6b78181e4a6fe3994c6ed362b4c5f2c6e4351fc18e4e7cdbc3e067c"
+    },
+    {
+      "id": "7239189811544724024",
+      "name": "Amatic-Bold",
+      "file": "7239189811544724024.ttf",
+      "preview": "7239189811544724024.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7239189811544724024.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/amaticsc/OFL.txt",
+      "sha256": "889989f6a49973c1ad244732ab7baae5caacd5d45a8b001dcd5f027b80e14e76"
+    },
+    {
+      "id": "7209944749401182777",
+      "name": "Bangers-Regular",
+      "file": "7209944749401182777.ttf",
+      "preview": "7209944749401182777.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7209944749401182777.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/bangers/OFL.txt",
+      "sha256": "330f88f08b877743f9ba1900631a470d1fed1cb0e63dd72bda4bd3023a65f4f5"
+    },
+    {
+      "id": "7238530249451901496",
+      "name": "Bevan-Regular",
+      "file": "7238530249451901496.ttf",
+      "preview": "7238530249451901496.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7238530249451901496.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevan/OFL.txt",
+      "sha256": "6560580d1d0b2f6dba93743a79c10a4d38abae8910c3ede9fc273dd6ac1cf09f"
+    },
+    {
+      "id": "7234814628356690492",
+      "name": "Alfa Slab One-Regular",
+      "file": "7234814628356690492.ttf",
+      "preview": "7234814628356690492.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "7234814628356690492.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/alfaslabone/OFL.txt",
+      "sha256": "5973b4362364338163f3e44d858e466b8ed4735100e54786cb2349c3adb7eb6f"
+    },
+    {
+      "id": "6807743423336944142",
+      "name": "Anton",
+      "file": "6807743423336944142.ttf",
+      "preview": "6807743423336944142.svg",
+      "format": "truetype",
+      "license": "OFL-1.1",
+      "licenseFile": "6807743423336944142.OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/OFL.txt",
+      "sha256": "47a900be362cfdf484192d87badef9fcb04eaf2487eeda9609d4354f879bf708"
+    }
+  ]
+}

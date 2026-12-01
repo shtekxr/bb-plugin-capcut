@@ -1,0 +1,147 @@
+/* Geometry and colors mirror presentation-preview-header and presentation-ui tokens. */
+:root {
+  color-scheme: light;
+  font-family: "CapCut Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  color: #090c14;
+  background: #eaeff5;
+  --panel-bg: rgba(255, 255, 255, .94);
+  --panel-border: rgba(11, 24, 51, .1);
+  --panel-shadow: 0 2px 8px rgba(31, 66, 102, .08), 0 0 1px rgba(11, 24, 51, .12);
+}
+* { box-sizing: border-box; }
+/* Keep the browser editor shell independent of the surrounding app theme. */
+body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: 72px minmax(0, 1fr); color: #090c14; background: #eaeff5; color-scheme: light; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; border-bottom: .5px solid rgb(7 50 71 / 12%); color: #090c14; background: #eaeff5; }
+.identity, .history, .actions { display: flex; align-items: center; }
+.identity { min-width: 0; gap: 12px; }
+#filename { min-width: 0; max-width: min(680px, 40vw); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "CapCut Sans Display", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: .36px; line-height: 1.3; }
+.history { flex: none; gap: 0; margin-left: -6px; }
+.actions { flex: none; gap: 12px; }
+button { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #00aaba; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; }
+button[aria-disabled="true"] { cursor: default; }
+button svg { flex: none; width: 20px; height: 20px; }
+.history-button { width: 32px; height: 32px; border-radius: 8px; color: #526174; }
+.history-button:disabled { color: #c1cbd7; }
+.history-button:not(:disabled):hover { background: rgba(69, 108, 128, .08); }
+.present { display: flex; flex: none; height: 40px; align-items: center; overflow: hidden; border-radius: 24px; color: #fff; background: #090c14; box-shadow: 0 0 1px rgba(11, 24, 51, .25), 0 4px 8px rgba(58, 81, 108, .08); }
+.present-main { height: 100%; gap: 4px; padding: 0 8px 0 12px; color: inherit; font-size: 14px; font-weight: 500; letter-spacing: .09px; }
+.present-divider { height: 24px; border-left: .5px solid rgba(255, 255, 255, .2); }
+.present-toggle { width: 36px; height: 100%; padding: 0 16px 0 8px; color: inherit; }
+.present-arrow { width: 12px; height: 12px; }
+.present button:focus-visible { outline: 1.5px solid rgba(255, 255, 255, .85); outline-offset: -3px; }
+.export { width: 40px; height: 40px; flex: none; border: .5px solid var(--panel-border); border-radius: 50%; background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+#status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #7c8998; font-size: 12px; }
+#status[data-error="true"] { color: #ad3932; }
+#reload { flex: none; padding: 4px 8px; border: .5px solid var(--panel-border); border-radius: 6px; background: var(--panel-bg); font-size: 12px; }
+[hidden] { display: none !important; }
+main { min-height: 0; position: relative; }
+iframe { width: 100%; height: 100%; display: block; border: 0; }
+#blocking { position: absolute; inset: 0; background: #eaeff5ed; display: grid; place-items: center; color: #526174; font-size: 15px; }
+@media (max-width: 720px) {
+  #status[data-error="true"] { position: absolute; top: 72px; left: 0; right: 0; z-index: 2; padding: 8px 16px; background: #fff4f1; white-space: normal; }
+}
+@media (max-width: 440px) {
+  header { padding: 12px; }
+  .identity, .actions { gap: 8px; }
+  #filename { max-width: 25vw; font-size: 16px; }
+}
+
+/* Single-window player chrome follows the online HTML Artifact presentation player. */
+#present-menu { position: absolute; z-index: 5; top: 64px; right: 68px; border: .5px solid var(--panel-border); border-radius: 12px; background: #fff; box-shadow: var(--panel-shadow); }
+body[data-presentation] { grid-template-rows: minmax(0, 1fr); overflow: hidden; background: #000; }
+body[data-presentation] > header { display: none; }
+body[data-presentation] main { padding: 44px 0; background: #000; }
+.presentation-top, .presentation-bottom { position: absolute; z-index: 3; right: 0; left: 0; color: rgb(255 255 255 / 80%); }
+.presentation-top { top: 0; height: 72px; }
+.presentation-bottom { bottom: 0; height: 53px; }
+.presentation-toolbar, .presentation-pagination { opacity: 0; transition: opacity 160ms ease; background: #000; }
+.presentation-top:hover .presentation-toolbar, .presentation-bottom:hover .presentation-pagination, .presentation-top:focus-within .presentation-toolbar, .presentation-bottom:focus-within .presentation-pagination, body[data-presentation-controls] .presentation-toolbar, body[data-presentation-controls] .presentation-pagination { opacity: 1; }
+.presentation-toolbar { display: flex; height: 72px; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+.presentation-identity, .presentation-actions { display: flex; align-items: center; gap: 12px; }
+.presentation-close, .presentation-button { flex: none; gap: 6px; height: 40px; padding: 9px 12px; border: 1px solid rgb(255 255 255 / 4%); border-radius: 24px; background: rgb(255 255 255 / 12%); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.presentation-close { width: 40px; padding: 0; }
+.presentation-top button:hover:not(:disabled), .presentation-bottom button:hover:not(:disabled) { background: rgb(255 255 255 / 16%); }
+.presentation-top button:disabled, .presentation-bottom button:disabled { opacity: .42; }
+.presentation-top svg, .presentation-bottom svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#presentation-clock { font-family: "CapCut Sans Display", sans-serif; font-size: 28px; font-variant-numeric: tabular-nums; }
+.presentation-pagination { display: flex; height: 53px; align-items: center; justify-content: center; gap: 8px; padding: 16px; }
+.presentation-pagination button { width: 20px; height: 20px; border-radius: 4px; background: rgb(255 255 255 / 9%); }
+#presentation-counter { min-width: 42px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+body[data-presentation] #blocking { z-index: 2; background: #000; color: #ccc; }
+@media (max-width: 520px) { #presentation-restart span, #presentation-fullscreen span { display: none; } }
+
+/* Source: presentation-preview-header.module.scss presentMenu, item and shortcut. */
+#present-menu { display: flex; width: 184px; flex-direction: column; justify-content: flex-end; padding: 4px; }
+#present-menu button { width: 100%; height: 32px; flex: none; justify-content: flex-start; gap: 8px; margin: 0; padding: 8px; overflow: hidden; border-radius: 8px; appearance: none; background: transparent; }
+#present-menu button:hover, #present-menu button:focus-visible { background: rgba(51, 102, 128, .08); }
+#present-menu button svg { width: 16px; height: 16px; }
+#present-menu .present-menu-content { display: flex; min-width: 0; flex: 1 1 0; align-items: center; gap: 4px; }
+#present-menu .present-menu-text { min-width: 0; flex: 1 1 0; overflow: hidden; color: #090c14; font-size: 12px; font-weight: 400; letter-spacing: .16px; line-height: 1.3; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+#present-menu kbd { display: inline-flex; height: 14px; flex: none; align-items: center; justify-content: center; padding: 0 3px; border-radius: 4px; background: rgba(51, 102, 128, .08); box-shadow: inset 0 0 0 .5px rgba(46, 74, 102, .06); color: #7c8998; font-family: "SF Pro", sans-serif; font-size: 10px; font-weight: 510; letter-spacing: .23px; line-height: 1.3; white-space: pre; }
+/* Source: html-artifact-presentation-player.module.scss. Both control zones share visibility. */
+.presentation-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+.presentation-identity { min-width: 0; gap: 14px; }
+.presentation-button { height: 39px; padding: 9px 12px 10px; line-height: 1.3; }
+.presentation-top svg, .presentation-bottom svg { stroke: none; }
+.presentation-top button:active:not(:disabled), .presentation-bottom button:active:not(:disabled) { transform: scale(.95); }
+.presentation-pagination button svg { width: 12px; height: 12px; }
+#presentation-next svg { transform: rotate(180deg); }
+#presentation-clock { overflow: hidden; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+body[data-presentation]:has(.presentation-top:focus-within, .presentation-bottom:focus-within) .presentation-toolbar,
+body[data-presentation]:has(.presentation-top:focus-within, .presentation-bottom:focus-within) .presentation-pagination { opacity: 1; }
+:root:fullscreen body { height: 100vh; height: 100dvh; }
+/* Codex's native titlebar hit regions can overlap the right-hand fullscreen actions. */
+:root[data-codex-browser]:fullscreen body[data-presentation] .presentation-actions { display: none; }
+/* Codex native presenter popups do not complete Fullscreen API requests. */
+:root[data-codex-browser] body[data-speaker] #presentation-fullscreen { display: none; }
+@media (max-width: 760px) { .presentation-button span { display: none; } }
+/* Source: html-artifact-speaker-app.module.scss; the stage/notes are rendered by SDK speaker mode. */
+body[data-speaker] main { padding: 72px 0 0; }
+body[data-speaker] .presentation-top { pointer-events: auto; }
+body[data-speaker] .presentation-toolbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); opacity: 1; }
+.presentation-timer { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.presentation-timer button { width: 40px; height: 40px; padding: 0; }
+.presentation-timer time { min-width: 80px; font-family: "CapCut Sans Display", sans-serif; font-size: 28px; font-variant-numeric: tabular-nums; }
+#presentation-launch { position: absolute; z-index: 6; inset: 0; display: grid; place-content: center; gap: 16px; background: #000; color: rgb(255 255 255 / 80%); text-align: center; }
+#presentation-message { position: absolute; z-index: 4; right: 16px; bottom: 16px; padding: 8px 12px; border-radius: 8px; background: rgb(25 25 25 / 88%); color: rgb(255 255 255 / 72%); font-size: 13px; }
+@media (max-width: 760px) { body[data-speaker] main { padding-top: 64px; } body[data-speaker] .presentation-toolbar { height: 64px; padding: 12px; } .presentation-timer { gap: 8px; } .presentation-timer time { min-width: 65px; font-size: 22px; } }
+
+.presentation-actions { min-width: 0; justify-content: flex-end; }
+
+body[data-presentation]:has(.presentation-top:hover, .presentation-bottom:hover) .presentation-toolbar,
+body[data-presentation]:has(.presentation-top:hover, .presentation-bottom:hover) .presentation-pagination { opacity: 1; }
+
+/* Source: html-artifact-export-panel.module.scss and business overlay-tokens.global.scss. */
+body { --lvv-color-scenes-overlay-bg: #f8fafe; --lvv-color-scenes-overlay-border: #fff; --lvv-color-scenes-overlay-shadow: 0 0 1px rgba(11, 24, 51, .25), 0 4px 8px rgba(58, 81, 108, .08); }
+#export-panel, .export-select-menu { color: var(--lvv-color-text-primary); background: var(--lvv-color-scenes-overlay-bg); border: .5px solid var(--lvv-color-scenes-overlay-border); border-radius: 12px; box-shadow: var(--lvv-color-scenes-overlay-shadow); }
+#export-panel { position: fixed; z-index: 1000; top: 64px; right: 16px; width: min(320px, calc(100vw - 32px)); max-height: calc(100dvh - 104px); overflow: auto; padding: 4px; backdrop-filter: blur(40px); }
+.export-preview { height: 160px; margin: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#export-preview { display: block; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+#export-placeholder { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 8px; background: var(--lvv-color-fill-bg-2); color: var(--lvv-color-text-tertiary); font-size: 12px; }
+.export-divider { margin: 4px 0; border-bottom: .5px solid rgba(7, 50, 71, .12); }
+.export-title { height: 32px; padding: 8px; color: var(--lvv-color-text-tertiary); font-size: 12px; font-weight: 500; line-height: 16px; }
+.export-row, #export-more { width: 100%; min-width: 0; height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 12px; line-height: 16px; }
+.export-select-trigger { display: inline-flex; min-width: 60px; height: 32px; max-width: 100%; align-items: center; justify-content: flex-end; gap: 4px; padding: 0; overflow: hidden; border: 0; background: transparent; color: inherit; font: inherit; font-size: 12px; line-height: 16px; }
+.export-select-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.export-select-trigger:focus:not(:focus-visible) { outline: none; }
+.export-chevron { width: 8px; height: 8px; flex: none; color: var(--lvv-color-text-secondary); transition: transform 160ms cubic-bezier(.4, 0, .2, 1); }
+[aria-expanded="true"] > .export-chevron { transform: rotate(180deg); }
+.export-select-menu { position: fixed; z-index: 1001; width: max-content; min-width: 100px; max-width: 248px; display: flex; flex-direction: column; padding: 4px; }
+.export-select-menu button { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 12px; line-height: 16px; text-align: left; justify-content: flex-start; }
+.export-select-menu button:hover, .export-select-menu button:focus-visible { background: var(--lvv-color-fill-transparency-block); }
+.export-checkmark { width: 14px; flex: none; color: var(--lvv-color-main-default); text-align: center; }
+#export-more { color: var(--lvv-color-text-tertiary); font-weight: 500; }
+#export-range { height: 40px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 0 8px; color: var(--lvv-color-text-secondary); font-size: 12px; line-height: 16px; }
+#export-range input { width: 56px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; outline: none; background: var(--lvv-color-fill-bg-2); color: var(--lvv-color-text-primary); font: inherit; text-align: center; appearance: textfield; }
+#export-range input:focus { box-shadow: 0 0 0 1px var(--lvv-color-main-default); }
+#export-range input::-webkit-inner-spin-button, #export-range input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.export-bottom { padding: 8px; }
+#export-start { width: 100%; height: 36px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border: 0; border-radius: 8px; background: #00cae0; color: #fff; font: inherit; font-size: 14px; font-weight: 500; transition: opacity 120ms ease; }
+#export-start:hover { opacity: .9; }
+#export-start:disabled { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .export-chevron { transition: none; } }
+
+/* A real top-level target lets browser annotations capture the iframe selection bounds. */
+.annotation-target { position: fixed; z-index: 1002; box-sizing: border-box; border: 0; pointer-events: none; background: transparent; }

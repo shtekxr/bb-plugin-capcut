@@ -1,0 +1,7 @@
+playwright==1.49.1
+Pillow==11.3.0
+pypdf==6.1.1
+fonttools[woff]==4.60.1
+uharfbuzz==0.51.0
+Brotli==1.1.0
+requests==2.32.5

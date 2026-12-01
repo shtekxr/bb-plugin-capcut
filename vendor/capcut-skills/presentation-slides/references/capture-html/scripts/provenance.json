@@ -1,0 +1,9 @@
+{
+  "files": {
+    "capture.py": "0af350cdc3f80ab6cc395a357921a5b3a123991d4e4ac5baab487ad1d8bf0413",
+    "pptx_export.py": "3a828e69b924f1f328da710416854977b4f28c3be29565861e6e0c609edb1ee4",
+    "pptx_layers_probe.js": "1597de6d3c07c4767b152b9700783c14b62b5679db4c99cb6f53b283496894c2",
+    "egress_proxy.py": "b72b31119c14f3fd0df3a39a1c50bd6eaa38d3ce6557e7ae23f16e03adb6b20b",
+    "request_forwarder.py": "605311c4cb105aa69bc6a29a33da5ed90348600ba4eb576642043d922445a9d3"
+  }
+}
